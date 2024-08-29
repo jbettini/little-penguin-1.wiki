@@ -15,5 +15,31 @@ Useful Commands :
 -   [lsmod](https://man7.org/linux/man-pages/man8/lsmod.8.html)
 -   [dmesg](https://man7.org/linux/man-pages/man1/dmesg.1.html)
 
+##  Step-by-Step Guide
+1. Write the C Code for the Module:
+The kernel module requires two primary functions: one for initialization and one for cleanup. You have two options for defining these functions:
+    -   Option 1: Basic Method
+    Use the default function names init_module and cleanup_module. This method is simple but less flexible:
+    ```
+        int init_module(void)
+        void cleanup_module(void)
+    ```
+    -   Option 2: Using Macros
+        For more control and better practice, define custom function names using the __init and __exit macros. This method provides flexibility and clarity:
+    ```
+        static int __init my_init(void)
+        static void __exit my_exit(void)
+        module_init(my_init);
+        module_exit(my_exit);
+    ```
+**__init**: Marks the initialization function, which is only used during module loading.
+**__exit**: Marks the cleanup function, which is only used during module unloading.
 
+And now just Use printk inside tour function to send messages to the kernel log. The typical usage is:
+```
+    printk(KERN_INFO "Message: %s\n", arg);
+```
+This function allows you to log messages at various levels of severity (e.g., KERN_INFO, KERN_WARNING).
+
+For a practical example, refer to the [main.c](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/main.c) file in the repository. This file contains a complete implementation of the Hello World module.
 
