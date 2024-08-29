@@ -35,7 +35,7 @@ The kernel module requires two primary functions: one for initialization and one
 -   **__init**: Marks the initialization function, which is only used during module loading.
 -   **__exit**: Marks the cleanup function, which is only used during module unloading.
 
-And now just Use printk inside tour function to send messages to the kernel log. The typical usage is:
+And now just Use printk inside your function to send messages to the kernel log. The typical usage is:
 ```
     printk(KERN_INFO "Message: %s\n", arg);
 ```
