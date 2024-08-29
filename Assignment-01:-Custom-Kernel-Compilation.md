@@ -13,9 +13,7 @@ In this assignment, we compiled a custom Linux kernel from the source. Here are 
     make menuconfig
 ```
 -   I followed the Linux From Scratch (LFS) guide to create the .config file needed for kernel compilation. You can find the detailed instructions here:
-```
-    [Linux From Scratch Kernel Configuration Guide](https://fr.linuxfromscratch.org/view/lfs-systemd-stable/chapter10/kernel.html)
-```
+[Linux From Scratch Kernel Configuration Guide](https://fr.linuxfromscratch.org/view/lfs-systemd-stable/chapter10/kernel.html)
 -   I manually edited the .config file to ensure CONFIG_LOCALVERSION_AUTO is equal to y :
 ```
     CONFIG_LOCALVERSION_AUTO=y
