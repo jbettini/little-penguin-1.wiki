@@ -1,4 +1,4 @@
-# Assignment 01: Custom Kernel Compilation
+# Assignment 00: Custom Kernel Compilation
 
 In this assignment, we compiled a custom Linux kernel from the source. Here are the steps I followed to complete this assignment:
 
