@@ -11,4 +11,5 @@ The primary goal of this wiki is to provide detailed explanations and step-by-st
 -    Configuration Tips: Guidance on configuring and building the kernel, as well as setting up the development environment.    Troubleshooting: Common issues encountered during the project and how to resolve them.
 
 ## Navigation
--    [Assignment 01: Custom Kernel Compilation](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-01:-Custom-Kernel-Compilation) - How to compile and install a custom Linux kernel.
+-    [Assignment 00: Custom Kernel Compilation](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-00:-Custom-Kernel-Compilation) - How to compile and install a custom Linux kernel.
+-    [Assignment-01: Hello-World-Module](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-01:-Hello-World-Module) - How to compile and install a custom Linux kernel.
