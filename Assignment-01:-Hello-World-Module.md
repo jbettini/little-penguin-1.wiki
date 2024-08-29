@@ -43,3 +43,31 @@ Useful Commands :
 
 -   For a practical example, refer to the [main.c](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/main.c) file in the repository. This file contains a complete implementation of the Hello World module.
 
+3. Use The Module :
+
+-   Now just load the module and check if is working, first load the module :
+```
+    make && insmod main.ko
+```
+-   Verify if the module is loaded successfully :
+```
+    root@localhost ~/L/Assignment01 (main)# lsmod
+    Module                  Size  Used by
+    main                   12288  0
+```
+-   Check the kernel log :
+```
+    root@localhost ~/L/Assignment01 (main) [127]# dmesg | tail -1
+    [ 7870.320884] Hello, World!
+```
+-   Remove the module :
+```
+    rmmod main.ko
+```
+-   Check the kernel log :
+```
+    root@localhost ~/L/Assignment01 (main)# dmesg | tail -1
+    [ 7977.287816] Cleaning up module.
+```
+-   Ensure you have root privileges (sudo) for the insmod, rmmod, and make commands.
+-   Adjust module names and file paths according to your specific setup.
