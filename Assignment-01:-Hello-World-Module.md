@@ -35,11 +35,11 @@ Useful Commands :
 -   **__init**: Marks the initialization function, which is only used during module loading.
 -   **__exit**: Marks the cleanup function, which is only used during module unloading.
 
-And now just Use printk inside your function to send messages to the kernel log. The typical usage is:
+-   And now just Use printk inside your function to send messages to the kernel log. The typical usage is:
 ```
     printk(KERN_INFO "Message: %s\n", arg);
 ```
-This function allows you to log messages at various levels of severity (e.g., KERN_INFO, KERN_WARNING).
+-   This function allows you to log messages at various levels of severity (e.g., KERN_INFO, KERN_WARNING).
 
-For a practical example, refer to the [main.c](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/main.c) file in the repository. This file contains a complete implementation of the Hello World module.
+-   For a practical example, refer to the [main.c](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/main.c) file in the repository. This file contains a complete implementation of the Hello World module.
 
