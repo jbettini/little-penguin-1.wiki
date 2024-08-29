@@ -16,8 +16,8 @@ Useful Commands :
 -   [dmesg](https://man7.org/linux/man-pages/man1/dmesg.1.html)
 
 ##  Step-by-Step Guide
-1. Write the C Code for the Module:
-The kernel module requires two primary functions: one for initialization and one for cleanup. You have two options for defining these functions:
+1. Write the C Code for the Module :
+-   The kernel module requires two primary functions: one for initialization and one for cleanup. You have two options for defining these functions:
     -   Option 1: Basic Method
     Use the default function names init_module and cleanup_module. This method is simple but less flexible:
     ```
