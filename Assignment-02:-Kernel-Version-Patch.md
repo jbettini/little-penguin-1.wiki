@@ -30,6 +30,7 @@ In this assignment, you will create a patch to modify the EXTRAVERSION variable 
 ```
     git format-patch -1 HEAD
 ```
+-   Now you can just follow the same instruction of [Assignment-00](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-00:-Custom-Kernel-Compilation) to configure and compile your new kernel.
 
 ### Appendix
 
