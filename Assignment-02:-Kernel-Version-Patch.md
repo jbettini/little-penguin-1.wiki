@@ -30,7 +30,7 @@ In this assignment, you will create a patch to modify the EXTRAVERSION variable 
 ```
     git format-patch -1 HEAD
 ```
--   Now you can just follow the same instruction of [Assignment-00](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-00:-Custom-Kernel-Compilation) to configure and compile your new kernel.
+-   Now you can follow the same instructions from [Assignment-00](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-00:-Custom-Kernel-Compilation) to configure and compile your new kernel. You can skip the make menuconfig step if you copy your .config file from Assignment-00 into the current assignment directory.
 
 ### Appendix
 
