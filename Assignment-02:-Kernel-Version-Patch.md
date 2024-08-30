@@ -18,7 +18,7 @@ In this assignment, you will create a patch to modify the EXTRAVERSION variable 
 -   Now just create a signed commit:
 ```
     git add -A
-    git commit -s -m
+    git commit -s
 ```
 -   Explain what your commit does :
 ```
