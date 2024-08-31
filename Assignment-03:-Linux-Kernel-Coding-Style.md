@@ -1,1 +1,1 @@
-A
+In this assignment, you will take a provided C file and modify it to adhere to the Linux kernel coding style guidelines. This exercise will help you understand the importance of code style consistency in large collaborative projects like the Linux kernel.
