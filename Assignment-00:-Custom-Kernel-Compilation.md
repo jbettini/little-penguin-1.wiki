@@ -23,9 +23,9 @@ In this assignment, we compiled a custom Linux kernel from the source. Here are 
 make
 make modules_install
 export KVERSION="Your Kernel Version"
-cp -iv arch/x86/boot/bzImage /boot/vmlinuz-$(KVERSION)
-cp -iv System.map /boot/System.map-$(KVERSION)
-cp -iv .config /boot/config-$(KVERSION)
+cp -iv arch/x86/boot/bzImage /boot/vmlinuz-$KVERSION
+cp -iv System.map /boot/System.map-$KVERSION
+cp -iv .config /boot/config-$KVERSION
 ```
 -   Finally, I updated the GRUB configuration to include the new kernel. Here’s an example entry added to /boot/grub/grub.cfg:
 ```
