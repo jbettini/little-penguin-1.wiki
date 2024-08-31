@@ -1,5 +1,3 @@
-# Assignment 01: Hello World Module
-
 In this assignment, you will create a simple "Hello World" kernel module. This module will print messages to the kernel log when loaded and unloaded.
 
 ## Documentation :
