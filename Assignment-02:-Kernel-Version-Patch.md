@@ -1,5 +1,3 @@
-#   Assignment 02: Kernel Version Patch
-
 In this assignment, you will create a patch to modify the EXTRAVERSION variable in the kernel Makefile. This patch will append -thor_kernel to the current version string. The patch will be formatted according to Linux kernel patch submission standards.
 
 ## Documentation
