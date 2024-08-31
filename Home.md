@@ -14,4 +14,4 @@ The primary goal of this wiki is to provide detailed explanations and step-by-st
 -    [Assignment 00: Custom Kernel Compilation](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-00:-Custom-Kernel-Compilation) - How to compile and install a custom Linux kernel.
 -    [Assignment 01: Hello-World-Module](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-01:-Hello-World-Module) - Creating and testing a simple "Hello World" kernel module.
 -    [Assignment 02: Kernel Version Patch](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-02:-Kernel-Version-Patch) - Modifying the kernel version string in the Makefile using a patch.
--    [Assignment-03: Linux Kernel Coding Style](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-03:-Linux-Kernel-Coding-Style) - Refactoring code to adhere to the Linux kernel coding style and simplifying it where possible.
+-    [Assignment-03: Linux Kernel Coding Style](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-03:-Linux-Kernel-Coding-Style) - Refactor and simplify code according to Linux kernel coding standards.
