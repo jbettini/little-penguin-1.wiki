@@ -48,4 +48,6 @@ module_exit(my_exit);
 ```
 ## Step by Step Guide
 
-Refactor the code to adhere to the [style guidelines](https://www.kernel.org/doc/html/v4.10/process/coding-style.html), including proper indentation, spacing, use of comments, naming conventions, and overall code structure. Additionally, simplify the code where possible by removing unnecessary lines, optimizing logic, and improving readability to make it more maintainable.
+-    Refactor the code to adhere to the [style guidelines](https://www.kernel.org/doc/html/v4.10/process/coding-style.html), including proper indentation, spacing, use of comments, naming conventions, and overall code structure. Additionally, simplify the code where possible by removing unnecessary lines, optimizing logic, and improving readability to make it more maintainable.
+-    After making the necessary changes, ensure the code compiles and functions as expected. Testing your changes is crucial to confirm that no functionality has been broken during the refactoring process.
+
