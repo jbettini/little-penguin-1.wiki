@@ -15,3 +15,4 @@ The primary goal of this wiki is to provide detailed explanations and step-by-st
 -    [Assignment 01: Hello-World-Module](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-01:-Hello-World-Module) - Creating and testing a simple "Hello World" kernel module.
 -    [Assignment 02: Kernel Version Patch](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-02:-Kernel-Version-Patch) - Modifying the kernel version string in the Makefile using a patch.
 -    [Assignment-03: Linux Kernel Coding Style](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-03:-Linux-Kernel-Coding-Style) - Refactor and simplify code according to Linux kernel coding standards.
+-    [Assignment 04: Auto-Load Kernel Module for USB Keyboards]()
