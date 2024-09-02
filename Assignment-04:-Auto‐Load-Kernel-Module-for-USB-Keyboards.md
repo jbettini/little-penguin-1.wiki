@@ -14,3 +14,20 @@ These scripts include the -device qemu-xhci option, which enables USB port virtu
 
 Ensure you have usbutils installed.
 ## Step by Step Guide
+
+-    First add the folder assignement 04, the module hello word from Assignement 01.
+-    Plug a keyboard using qemu monitor and check which variable is important to create a specific rule for usb keyboard : 
+```
+(qemu) device_add usb-kbd,bus=usb-bus.0,port=1,id=kbd00
+```
+Check the event inside your machine, to get the variable for the rule :
+```
+udevadm info --name=/dev/input/event3
+P: /devices/pci0000:00/0000:00:03.0/usb1/1-1/1-1:1.0/0003:0627:0001.0001/input/input4/event3
+M: event3
+R: 3
+U: input
+D: c 13:67
+N: input/event3
+(...)
+```
