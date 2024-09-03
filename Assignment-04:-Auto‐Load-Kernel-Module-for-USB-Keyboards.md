@@ -2,8 +2,8 @@ In this assignment, you'll modify a kernel module to automatically load whenever
 
 ## Documentation
 
--    [Usb Emulation] (https://qemu-project.gitlab.io/qemu/system/devices/usb.html)
--    [Udev Rules] (https://www.tecmint.com/udev-for-device-detection-management-in-linux)
+-    [Usb Emulation](https://qemu-project.gitlab.io/qemu/system/devices/usb.html)
+-    [Udev Rules](https://www.tecmint.com/udev-for-device-detection-management-in-linux)
 
 ## Prerequise
 To launch your virtual machine in monitor mode, use the appropriate script for your operating system:
