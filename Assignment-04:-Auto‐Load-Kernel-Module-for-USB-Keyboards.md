@@ -72,6 +72,6 @@ Inside your virtual machine :
 ```
 dmesg | tail -10
 ```
-## Appendix
+### Appendix
 
 -   Refer to the [USB Emulation documentation](https://qemu-project.gitlab.io/qemu/system/devices/usb.html) to better understand how USB devices are handled in QEMU.
