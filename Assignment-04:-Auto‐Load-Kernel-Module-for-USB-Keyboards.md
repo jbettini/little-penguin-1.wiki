@@ -35,3 +35,21 @@ D: c 13:67
 N: input/event3
 (...)
 ```
+-    We can use these variables to detect when a USB keyboard is plugged in : 
+```
+E: SUBSYSTEM=input
+E: ID_BUS=usb
+E: ID_INPUT_KEYBOARD=1
+```
+-    Create the Udev Rule File: Open a terminal and create a new Udev rule file:
+```
+vim /etc/udev/rules.d/99-ass04.rules
+```
+-    Add Device Management Rules: Paste the following content into the file:
+```
+SUBSYSTEM=="input", ACTION=="add", ENV{ID_BUS}=="usb", ENV{ID_INPUT_KEYBOARD}=="1", \
+RUN+="/sbin/insmod /root/Little-Penguin-1/Assignment04/main.ko"
+
+SUBSYSTEM=="input", ACTION=="remove", ENV{ID_BUS}=="usb", ENV{ID_INPUT_KEYBOARD}=="1", \
+RUN+="/sbin/rmmod /root/Little-Penguin-1/Assignment04/main.ko"
+```
