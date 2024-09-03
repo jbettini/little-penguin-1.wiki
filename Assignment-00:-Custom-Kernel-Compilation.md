@@ -2,8 +2,8 @@ In this assignment, we compiled a custom Linux kernel from the source. Here are 
 
 ## Documentation
 
-[Linux confs](https://www.linuxfromscratch.org/lfs/view/systemd/chapter10/kernel.html)
-[Grub confs](https://www.linuxfromscratch.org/lfs/view/systemd/chapter10/grub.html)
+-    [Linux confs](https://www.linuxfromscratch.org/lfs/view/systemd/chapter10/kernel.html)
+-    [Grub confs](https://www.linuxfromscratch.org/lfs/view/systemd/chapter10/grub.html)
 
 ## Step by Step Guide
 -   First, I downloaded the latest version of the Linux kernel using Git:
