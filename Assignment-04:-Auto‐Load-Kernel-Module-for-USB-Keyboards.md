@@ -41,7 +41,10 @@ E: SUBSYSTEM=input
 E: ID_BUS=usb
 E: ID_INPUT_KEYBOARD=1
 ```
--    Unplug the keyboard before creating the rules
+-    Unplug the keyboard before creating the rules, inside your qemu monitor enter this command : 
+```
+(qemu) device_del kbd00
+```
 -    Create the Udev Rules File: Open a terminal and create a new Udev rules file:
 ```
 vim /etc/udev/rules.d/99-ass04.rules
