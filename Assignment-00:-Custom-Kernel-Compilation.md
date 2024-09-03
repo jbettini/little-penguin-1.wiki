@@ -1,5 +1,6 @@
 In this assignment, we compiled a custom Linux kernel from the source. Here are the steps I followed to complete this assignment:
 
+## Step by Step Guide
 -   First, I downloaded the latest version of the Linux kernel using Git:
 ```
     git clone --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
