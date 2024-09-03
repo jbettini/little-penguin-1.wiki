@@ -61,6 +61,17 @@ RUN+="/sbin/rmmod /root/Little-Penguin-1/Assignment04/main.ko"
 ```
 udevadm control --reload
 ```
+## Testing 
+
+-    To test just plug a keyboard in qemu, and check the logs with [dmesg](https://man7.org/linux/man-pages/man1/dmesg.1.html) in yout system : 
+Inside your qemu monitor : 
+```
+(qemu) device_add usb-kbd,bus=usb-bus.0,port=1,id=kbd00
+```
+Inside your virtual machine :
+```
+dmesg | tail -10
+```
 ## Appendix
 
--    Dont forget to read this for understanding [usb emulation](https://qemu-project.gitlab.io/qemu/system/devices/usb.html) with qemu
+-   Refer to the [USB Emulation documentation](https://qemu-project.gitlab.io/qemu/system/devices/usb.html) to better understand how USB devices are handled in QEMU.
