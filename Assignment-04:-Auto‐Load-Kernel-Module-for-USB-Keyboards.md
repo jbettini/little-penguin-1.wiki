@@ -63,7 +63,7 @@ udevadm control --reload
 ```
 ## Testing 
 
--    To test just plug a keyboard in qemu, and check the logs with [dmesg](https://man7.org/linux/man-pages/man1/dmesg.1.html) in yout system : 
+-    To test just plug a keyboard in qemu, and check the logs with dmesg in yout system : 
 Inside your qemu monitor : 
 ```
 (qemu) device_add usb-kbd,bus=usb-bus.0,port=1,id=kbd00
