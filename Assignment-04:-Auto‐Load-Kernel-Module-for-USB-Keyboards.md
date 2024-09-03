@@ -61,3 +61,6 @@ RUN+="/sbin/rmmod /root/Little-Penguin-1/Assignment04/main.ko"
 ```
 udevadm control --reload
 ```
+## Appendix
+
+-    Dont forget to read this for understanding [usb emulation](https://qemu-project.gitlab.io/qemu/system/devices/usb.html) with qemu
