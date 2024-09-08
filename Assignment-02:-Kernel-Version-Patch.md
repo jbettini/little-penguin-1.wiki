@@ -43,7 +43,7 @@ In this assignment, you will create a patch to modify the EXTRAVERSION variable 
 
 ### Appendix
 
--   If you want to deploy the patch use :
+-   If you want to deploy the patch, copy your patch inside your linux repository and use :
 ```
     git am <Your patch name/path>
 ```
