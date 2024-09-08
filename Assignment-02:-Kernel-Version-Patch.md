@@ -6,26 +6,26 @@ In this assignment, you will create a patch to modify the EXTRAVERSION variable 
 
 ## Step by Step Guide
 
-First clone the repository :
+-    First clone the repository :
 
 ```
     git clone --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 ```
 
-Modify the Makefile: Open the Makefile in a text editor, locate the EXTRAVERSION line and append -thor_kernel :
+-    Modify the Makefile: Open the Makefile in a text editor, locate the EXTRAVERSION line and append -thor_kernel :
 
 ```
     EXTRAVERSION = -<current_version>-thor_kernel
 ```
 
-Now just create a signed commit:
+-    Now just create a signed commit:
 
 ```
     git add -A
     git commit -s
 ```
 
-Explain what your commit does :
+-    Explain what your commit does :
 
 ```
     Add patch to modify EXTRAVERSION in Makefile for kernel version string
@@ -33,7 +33,7 @@ Explain what your commit does :
     This commit updates the EXTRAVERSION field in the Makefile to append "-thor_kernel" to the kernel version string.
 ```
 
-Create the patch :
+-    Create the patch :
 
 ```
     git format-patch -1 HEAD
