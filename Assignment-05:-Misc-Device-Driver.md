@@ -19,8 +19,8 @@ static const struct file_operations fops = {
 }
 
 struct miscdevice {
-  int minor;
-  const char *name;
-  struct file_operations *fops;
+        int minor;
+        const char *name;
+        struct file_operations *fops;
 };
 ```
