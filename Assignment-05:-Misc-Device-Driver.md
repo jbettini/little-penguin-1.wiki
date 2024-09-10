@@ -18,9 +18,9 @@ static const struct file_operations fops = {
         .release = my_close,
 }
 
-struct miscdevice {
-        int minor;
-        const char *name;
-        struct file_operations *fops;
-};
+static struct miscdevice my_misc = {
+        .name = "fortytwo",
+        .minor = MISC_DYNAMIC_MINOR,
+        .fops = &fops,
+}
 ```
