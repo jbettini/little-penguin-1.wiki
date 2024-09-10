@@ -8,8 +8,16 @@ In this assignement we transforms a Linux kernel module into a misc character de
 ## Step-by-Step Guide
 
 -    First copy your assignment 01 files into your repository.
--    Add the following structure to your main.c file:
+-    Add the following structures to your main.c file:
 ```
+static const struct file_operations fops = {
+        .owner = THIS_MODULE,
+        .write = my_write,
+        .read = my_read,
+        .open = my_open,
+        .release = my_close,
+}
+
 struct miscdevice {
   int minor;
   const char *name;
