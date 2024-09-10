@@ -8,7 +8,7 @@ In this assignement we transforms a Linux kernel module into a misc character de
 ## Step-by-Step Guide
 
 -    First copy your assignment 01 files into your repository.
--    Add the following structures to your main.c file:
+-    Add the following structures to your [main.c](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/main.c) file:
 ```
 static const struct file_operations fops = {
         .owner = THIS_MODULE,
