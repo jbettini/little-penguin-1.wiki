@@ -59,5 +59,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 Make sure to adjust the GRUB entry to match your specific setup and kernel version.
 
--   Reboot and Verify:
-I rebooted the system to verify that the new kernel was loaded successfully.
+-    Reboot the system to verify that the new kernel was loaded successfully : 
+```
+journalctl -b
+```
