@@ -108,6 +108,7 @@ These implementations should provide the basic functionality for your char devic
 ### Test
 
 -   First Make and insmod your module : 
+
 ```
     root@localhost ~/l/Assignment05 (main)# make
     make -C /lib/modules/6.11.0-rc6-thor_kernel-jbettini-gf33b37a4f915/build M=/root/ll/Assignment05 modules
@@ -122,5 +123,28 @@ These implementations should provide the basic functionality for your char devic
     Module                  Size  Used by
     misc                   12288  0
 ```
+
+-   Now just execute this [script](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment05/test.sh), and check the output : 
+```
+root@localhost ~/L/Assignment05 (main)# bash test.sh
+Checking multiple read
+
+First read : jbettin
+Second read : i
+
+Checking cat
+
+jbettini
+
+Checking wrong write
+
+test.sh: line 31: echo: write error: Invalid argument
+
+Checking good write
+
+
+Test finished
+```
 ### Appendix
--    
+
+-   Don't forget to register and unregister your misc device, in the init and exit function.
