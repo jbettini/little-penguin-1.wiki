@@ -2,6 +2,20 @@ In this task, we'll compile and boot the "linux-next" kernel, which includes the
 
 ## Documentation
 
--    [Linux Next Tree](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git)
+-    [Linux Next Tree](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git) Git tree
 
-## 
+## Step by Step Guide
+
+-    First Download the latest version of linux next, use a the last tag : 
+
+```
+git clone --branch <Git Tag> --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+```
+
+-    Clean the repository and copy the [config](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment00/config) file from Assignement 00 inside the repo : 
+
+```
+cd linux-next
+make mrproper
+cp Path/to/Little-Penguin-1/Assignment00/config .config
+```
