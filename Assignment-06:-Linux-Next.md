@@ -30,3 +30,10 @@ cp -iv System.map /boot/System.map-$KVERSION
 cp -iv .config /boot/config-$KVERSION
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
+
+### Appendix
+
+-    Don't forget to reboot and to get the boot logs with : 
+```
+journalctl -b
+```
