@@ -17,5 +17,7 @@ git clone --branch <Git Tag> --depth 1 https://git.kernel.org/pub/scm/linux/kern
 ```
 cd linux-next
 make mrproper
-cp Path/to/Little-Penguin-1/Assignment00/config .config
+cp /Path/to/Little-Penguin-1/Assignment00/config .config
 ```
+
+-   Now, just follow the same steps detailed in [Assignment 00](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-00:-Custom-Kernel-Compilation).
