@@ -102,3 +102,25 @@ This function should allow reading the login from the char device. We'll handle 
 ```
 
 These implementations should provide the basic functionality for your char device, allowing it to be opened, closed, written to (with login verification), and read from.
+
+-   Don't forget to register and unregister your misc device, in your init and exit functions.
+
+### Test
+
+-   First Make and insmod your module : 
+```
+    root@localhost ~/l/Assignment05 (main)# make
+    make -C /lib/modules/6.11.0-rc6-thor_kernel-jbettini-gf33b37a4f915/build M=/root/ll/Assignment05 modules
+    make[1]: Entering directory '/sources/kernel/linux-6.11.0-rc6-thor_kernel'
+    CC [M]  /root/ll/Assignment05/misc.o
+    MODPOST /root/ll/Assignment05/Module.symvers
+    CC [M]  /root/ll/Assignment05/misc.mod.o
+    LD [M]  /root/ll/Assignment05/misc.ko
+    make[1]: Leaving directory '/sources/kernel/linux-6.11.0-rc6-thor_kernel'
+    root@localhost ~/l/Assignment05 (main)# insmod misc.ko
+    root@localhost ~/l/Assignment05 (main)# lsmod
+    Module                  Size  Used by
+    misc                   12288  0
+```
+### Appendix
+-    
