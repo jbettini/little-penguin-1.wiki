@@ -20,4 +20,13 @@ make mrproper
 cp /Path/to/Little-Penguin-1/Assignment00/config .config
 ```
 
--   Now, just follow the same steps detailed in [Assignment 00](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-00:-Custom-Kernel-Compilation).
+-   Now, just follow the same steps detailed in [Assignment 00](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-00:-Custom-Kernel-Compilation) : 
+```
+make
+make modules_install
+export KVERSION="Your Kernel Version"
+cp -iv arch/x86/boot/bzImage /boot/vmlinuz-$KVERSION
+cp -iv System.map /boot/System.map-$KVERSION
+cp -iv .config /boot/config-$KVERSION
+grub-mkconfig -o /boot/grub/grub.cfg
+```
