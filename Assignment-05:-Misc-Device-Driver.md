@@ -4,6 +4,7 @@ In this assignement we transforms a Linux kernel module into a misc character de
 
 -    [Misc Device Driver - Tutorial](https://embetronicx.com/tutorials/linux/device-drivers/misc-device-driver/)
 -    [Misc Device Driver - Video Tutorial](https://www.youtube.com/watch?v=kX7Mqw_e3JA)
+-    [Errors Codes] (https://docs.kernel.org/userspace-api/media/gen-errors.html) 
 
 ## Step-by-Step Guide
 
@@ -12,18 +13,18 @@ In this assignement we transforms a Linux kernel module into a misc character de
 
 ```
 static const struct file_operations fops = {
-        .owner = THIS_MODULE,
-        .write = my_write,
-        .read = my_read,
-        .open = my_open,
-        .release = my_close,
-}
+	.owner = THIS_MODULE,
+	.write = my_write,
+	.read = my_read,
+	.open = my_open,
+	.release = my_close,
+};
 
 static struct miscdevice my_misc = {
-        .name = "fortytwo",
-        .minor = MISC_DYNAMIC_MINOR,
-        .fops = &fops,
-}
+	.name = "fortytwo",
+	.minor = MISC_DYNAMIC_MINOR,
+	.fops = &fops,
+};
 ```
 
 -    
