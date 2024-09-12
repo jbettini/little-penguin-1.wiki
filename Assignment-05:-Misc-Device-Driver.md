@@ -27,10 +27,78 @@ static struct miscdevice my_misc = {
 };
 ```
 
--    
+### Open and Close Functions
 
+These two functions are basic. They will simply display a message indicating that our virtual file has been opened or closed. There's nothing special to handle in these functions.
 
--    Register the misc Device, and Unregister the Misc Device in init and exit function of the module : 
+### Write Function
+
+The objective of this function is to verify that the data written to the char device exactly matches the user's login.
+
+#### Steps:
+
+-   Size verification: The subject requires that only the string corresponding to the login should be written. The login has a fixed size, so we check the size of the written data before processing it, which allows us to avoid copying unnecessary data:
+
+```
+    if (user_len != LOGIN_SIZE) {
+        printk(KERN_INFO "Misc Device - Write function called with incorrect login size\n");
+        return -EINVAL;
+    }
 ```
 
+-   Copy from user space: Once the size is validated, we copy the data sent by the user into a kernel-side buffer. This allows us to manipulate this data safely:
+
 ```
+    if (copy_from_user(buf, user_buf, LOGIN_SIZE)) {
+        printk(KERN_INFO "Misc Device - Error copying data from userspace\n");
+        return -EFAULT;
+    }
+```
+
+-   Login validation: Then, we compare the copied data with the expected login. If they don't match, we return an error:
+
+```
+    if (memcmp(buf, LOGIN, LOGIN_SIZE) != 0) {
+        printk(KERN_INFO "Misc Device - Write function called with incorrect login\n");
+        return -EINVAL;
+    }
+```
+
+-   If everything is correct, we return the size of the login to indicate that the operation was successful.
+
+### Read Function
+
+This function should allow reading the login from the char device. We'll handle the offset to allow progressive reading of the data:
+
+#### Steps:
+
+-    User buffer verification: We start by checking if the buffer provided by the user is valid (non-null) and if the offset hasn't already reached the end of the file (EOF). If the offset exceeds or reaches the login size, there's nothing left to read.
+
+```
+    if (!user_buf)
+        return -EINVAL;
+    if (*offset >= LOGIN_SIZE)
+        return 0;
+```
+-   Calculate the number of remaining characters to read: We determine how many characters are left to read by subtracting the current offset from the total login size.
+
+```
+    int rest = LOGIN_SIZE - *offset;
+```
+-   Copy to user space: We calculate how many characters the user wants to read (user_len). If the request exceeds the number of remaining characters, we only read what's left. Then, we copy the login data to user space.
+
+```
+    int len = user_len >= rest ? rest : user_len;
+    if (copy_to_user(user_buf, (LOGIN + *offset), len)) {
+        printk(KERN_INFO "Misc Device - Error copying data to userspace\n");
+        return -EFAULT;
+    }
+```
+
+-   Update the offset: Finally, we update the offset based on the number of characters actually read.
+
+```
+    *offset += len;
+```
+
+These implementations should provide the basic functionality for your char device, allowing it to be opened, closed, written to (with login verification), and read from.
