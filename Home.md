@@ -18,3 +18,4 @@ The primary goal of this wiki is to provide detailed explanations and step-by-st
 -    [Assignment 04: Load Kernel Module with USB Keyboards](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-04:-Auto%E2%80%90Load-Kernel-Module-for-USB-Keyboards) - Load a kernel module when a USB keyboard is connected
 -    [Assignment 05: Misc Device Driver](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-05:-Misc-Device-Driver) - Creating a Misc Character Device Driver for a Linux Kernel Module
 -    [Assignment 06: Linux Next](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-06:-Linux-Next) - Building and Booting the Latest Linux-Next Kernel
+-    [Assignement 07: DebugFS]() - Implementing a User/Kernel Interface with DebugFS
