@@ -2,7 +2,6 @@ In this assignment, you will take a provided C file and modify it to adhere to t
 
 ## Documentation
 -   [Coding Style rules](https://www.kernel.org/doc/html/v4.10/process/coding-style.html)
-Provided Code
 
 ## Provided Code
 Below is the code that needs to be refactored:
