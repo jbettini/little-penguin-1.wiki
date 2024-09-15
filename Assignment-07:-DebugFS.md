@@ -5,4 +5,4 @@ In this assignment, you will create a kernel module that sets up a DebugFS direc
 -    [Multi Source Module](https://docs.kernel.org/kbuild/modules.html)
 -    [DebugFS Functions](https://elixir.bootlin.com/linux/v6.10.5/source/fs/debugfs)
 -    [DebugFs Exemple](https://github.com/linyaa-kiwi/debugfs-tutorial/tree/main)
--    [Jiffies Funcrtions](https://elixir.bootlin.com/linux/v6.10.5/source/kernel/time/jiffies.c)
+-    [Jiffies Functions](https://elixir.bootlin.com/linux/v6.10.5/source/kernel/time/jiffies.c)
