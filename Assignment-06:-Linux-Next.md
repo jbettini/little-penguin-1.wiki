@@ -2,7 +2,7 @@ In this task, we'll compile and boot the "linux-next" kernel, which includes the
 
 ## Documentation
 
--    [Linux Next Tree](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git) Git tree
+-    [Linux Next Tree](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git)
 
 ## Step by Step Guide
 
