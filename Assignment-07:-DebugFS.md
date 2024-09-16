@@ -40,3 +40,24 @@ extern const struct file_operations id_fops;
 extern const struct file_operations jiffies_fops;
 extern const struct file_operations foo_fops;
 ```
+
+### Id File
+
+-    This part is simple—start by copying the contents of your [misc.c](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment05/misc.c) file from Assignment 05 into your id.c file:
+```
+cat ../Assignment05/misc.c > id.c
+```
+
+-   Remove the _init and _exit functions from the file, as they're not needed.
+
+-   Make sure to export the fops structure properly:
+```
+const struct file_operations id_fops = {
+	.owner = THIS_MODULE,
+	.write = id_write,
+	.read = id_read,
+	.open = id_open,
+	.release = id_close,
+};
+EXPORT_SYMBOL(id_fops);
+```
