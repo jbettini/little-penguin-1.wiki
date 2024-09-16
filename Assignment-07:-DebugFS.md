@@ -91,3 +91,32 @@ Example :
 
 	return simple_read_from_buffer(user_buf, user_len, ppos, buf, len);
 ```
+
+### Foo File
+
+-    First, declare the same mutex as specified in the header file:
+
+```
+    struct mutex foo_mutex;
+```
+
+#### Read Function Implementation
+
+-    In the read function, we utilize simple_read_from_buffer to perform the read operation. Ensure proper handling of the return value, and before performing any operations, lock the mutex to prevent race conditions. Use mutex_lock_interruptible to handle signals gracefully. Once the read operation is complete, always unlock the mutex.
+
+```
+if (mutex_lock_interruptible(&foo_mutex))
+    return -EINTR;
+
+int ret = simple_read_from_buffer(user_buf, user_len, ppos, buf, len);
+
+if (ret < 0)
+    pr_err("Error: Foo Device Read function failed.");
+else
+    pr_info("Foo Device - Read function called\n");
+
+mutex_unlock(&foo_mutex);
+```
+-   mutex_lock_interruptible: Locks the mutex and can handle signals, making it preferable over a simple lock.
+-   simple_read_from_buffer: Reads data from the buffer and manages user space copying.
+Always ensure the mutex is unlocked after the read operation.
