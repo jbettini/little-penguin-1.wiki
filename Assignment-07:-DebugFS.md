@@ -61,3 +61,32 @@ const struct file_operations id_fops = {
 };
 EXPORT_SYMBOL(id_fops);
 ```
+
+### Jiffies File
+
+-    Include the necessary headers : 
+```
+#include <linux/jiffies.h>
+#include <linux/types.h>
+```
+
+-    In the open function, prevent write access: : 
+```
+	if (file->f_mode & FMODE_WRITE) {
+		pr_err("Error: Jiffies Device - Open function called with write permissions\n");
+		return -EPERM;
+	}
+```
+
+-    Implement the read function:
+     -    Get the current jiffies value using get_jiffies_64().
+     -    Format this value into a buffer using snprintf().
+     -    Use simple_read_from_buffer() to send the content to the user.
+Example : 
+```
+	char buf[64];
+	u64 jiffies = get_jiffies_64();
+	int len = snprintf(buf, sizeof(buf), "%llu", jiffies);
+
+	return simple_read_from_buffer(user_buf, user_len, ppos, buf, len);
+```
