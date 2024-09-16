@@ -1,6 +1,7 @@
 In this assignment, you will create a kernel module that sets up a DebugFS directory with three virtual files—id, jiffies, and foo—each with specific read/write behaviors, permissions, and proper memory cleanup on module removal.
 
 ## Documentation 
+
 -    [DebugFS Kernel Doc](https://docs.kernel.org/filesystems/debugfs.html): This document provides an overview of DebugFS, a special filesystem in the Linux kernel used for debugging and development purposes.
 -    [Multi Source Module](https://docs.kernel.org/kbuild/modules.html): This page explains how to build kernel modules from multiple source files, facilitating modular development in the Linux kernel.
 -    [DebugFS Functions](https://elixir.bootlin.com/linux/v6.10.5/source/fs/debugfs): This source code reference lists the functions implemented in DebugFS, detailing their usage and functionality within the kernel.
@@ -9,3 +10,33 @@ In this assignment, you will create a kernel module that sets up a DebugFS direc
 -    [Utils Functions](https://elixir.bootlin.com/linux/v5.17/source/fs/libfs.c#L756): This section of the source code includes utility functions for filesystem operations in the Linux kernel.
 -    [Mutex Functions](https://elixir.bootlin.com/linux/v6.10.5/source/tools/perf/util/mutex.c): This source file contains the implementation of mutex functions used for thread synchronization in the Linux kernel.
 -    [Mutex Tutorial](https://embetronicx.com/tutorials/linux/device-drivers/linux-device-driver-tutorial-mutex-in-linux-kernel/#mutex_lock_interruptible): This tutorial explains how to use mutexes in Linux kernel device drivers, emphasizing the differences between locking mechanisms.
+
+## Step by Step Guide
+
+In this guide, I explain the step-by-step implementation of all the necessary files, covering their functionality, read/write operations, permissions, and memory management to complete the assignment requirements.
+
+### Makefile
+
+-    Take the Makefile from Assignment 01 and modify the obj line to include all source files required for this assignment :
+```
+obj-m := debugfs.o
+debugfs-objs := foo.o jiffies.o id.o main.o
+```
+
+### Header
+
+-    Create a header file, and add all necessary function declarations from your source files, along with a structure to handle each virtual file and the parent directory :
+```
+struct module_data {
+	struct dentry *dir;
+	struct dentry *id_file;
+	struct dentry *jiffies_file;
+	struct dentry *foo_file;
+};
+```
+-    For each virtual file, ensure you declare the corresponding file operations: : 
+```
+extern const struct file_operations id_fops;
+extern const struct file_operations jiffies_fops;
+extern const struct file_operations foo_fops;
+```
