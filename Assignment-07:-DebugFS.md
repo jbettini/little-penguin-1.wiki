@@ -39,6 +39,7 @@ struct module_data {
 extern const struct file_operations id_fops;
 extern const struct file_operations jiffies_fops;
 extern const struct file_operations foo_fops;
+extern struct mutex foo_mutex;
 ```
 
 ### Id File
