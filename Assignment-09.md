@@ -7,3 +7,4 @@
 - https://elixir.bootlin.com/linux/v6.10.5/source/include/linux/mount.h#L69
 - https://elixir.bootlin.com/linux/v6.10.5/source/include/linux/dcache.h#L82
 - https://elixir.bootlin.com/linux/v6.10.5/source/include/linux/dcache.h#L49
+- https://elixir.bootlin.com/linux/v6.10.5/source/fs/d_path.c#L265
