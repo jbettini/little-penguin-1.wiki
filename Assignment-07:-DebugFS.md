@@ -42,6 +42,26 @@ extern const struct file_operations foo_fops;
 extern struct mutex foo_mutex;
 ```
 
+### Main
+
+-    First, in main, within the init function, create the fortytwo folder as a debugfs entry and initialize the mutex:
+```
+mutex_init(&foo_mutex);
+	data = kmalloc(sizeof(struct module_data), GFP_KERNEL);
+	if (!data) {
+		pr_err("Failed to allocate memory for module_data\n");
+		return -ENOMEM;
+	}
+	data->dir = debugfs_create_dir("fortytwo", NULL);
+	if (!(data->dir)) {
+		pr_err("Error: debugfs_create_dir failed, check if the kernel has been built with debugfs support");
+		return -ENODEV;
+	}
+```
+ 
+
+-    Next, add the creation of each file requested in the subject, once the code for each file is completed.
+
 ### Id File
 
 -    This part is simple—start by copying the contents of your [misc.c](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment05/misc.c) file from Assignment 05 into your id.c file:
