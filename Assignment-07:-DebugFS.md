@@ -204,7 +204,7 @@ return ret;
 
 -   simple_read_from_buffer: Reads data from the buffer and manages user space copying.
 
-#### Writte Function Implementation
+#### Write Function Implementation
 
 -    First, we check if the buffer is full by verifying if the total data to write (user_len + *ppos) exceeds the buffer's size (PAGE_SIZE). If true, the function returns -ENOMEM, signaling there's no more memory available:
 
@@ -216,3 +216,35 @@ Example:
 
 -   User tries to write 6000 bytes, but PAGE_SIZE = 4096. The first 4096 bytes are written.
 -   On the second write attempt, the function exits as ppos has advanced, and no more space is available.
+
+-    Next, the function writes the data from the user buffer (user_buf) to the kernel buffer (buf) using simple_write_to_buffer. The current position (ppos) is updated, and the total length written is stored in len. And the number of bytes written is returned:
+```
+int ret = simple_write_to_buffer(buf, PAGE_SIZE, ppos, user_buf, user_len);
+
+len = *ppos;
+return ret;
+```
+
+-    Now just add the create the file operation, export the symbol and edit the main to create the file inside the debugfs directory:
+```
+const struct file_operations foo_fops = {
+	.owner = THIS_MODULE,
+	.read = foo_read,
+	.write = foo_write,
+	.open = foo_open,
+	.release = foo_close,
+};
+EXPORT_SYMBOL(foo_fops);
+```
+
+-    Main edit:
+```
+	data->foo_file = debugfs_create_file("foo", 0644, data->dir, NULL, &foo_fops);
+	if (!(data->foo_file))
+		return fail("Error: debugfs_create_file failed.");
+	pr_info("Module Debugfs Created.\n");
+```
+
+###    Appendix
+
+-    You can use this [script](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment07/test.sh) to test your module, dont forget to modify your login inside the script.
