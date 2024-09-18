@@ -1,3 +1,5 @@
+This assignment is the same a [Assignment 03](https://github.com/jbettini/little-penguin-1/wiki/Assignment-03:-Linux-Kernel-Coding-Style)
+
 ## Provided Code
 
 -    Below is the code that needs to be refactored:
