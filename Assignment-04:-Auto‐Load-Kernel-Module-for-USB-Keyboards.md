@@ -25,7 +25,9 @@ Ensure you have usbutils installed.
 ```
 udevadm info --name=/dev/input/event3
 ```
--    The output will look something like this:
+
+The output will look something like this:
+
 ```
 P: /devices/pci0000:00/0000:00:03.0/usb1/1-1/1-1:1.0/0003:0627:0001.0001/input/input4/event3
 M: event3
