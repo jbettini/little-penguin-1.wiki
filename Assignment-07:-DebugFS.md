@@ -63,8 +63,11 @@ if (!(data->dir)) {
 
 #### Exit Fun
 
-
-
+-    Here its easy remove recursivly the debugfs directory and free our data_struct :
+```
+debugfs_remove_recursive(data->dir);
+kfree(data);
+```
 ### Id File
 
 -    This part is simple—start by copying the contents of your [misc.c](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment05/misc.c) file from Assignment 05 into your id.c file:
