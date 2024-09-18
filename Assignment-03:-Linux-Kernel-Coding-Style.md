@@ -57,7 +57,8 @@ total: 0 errors, 0 warnings, 42 lines checked
 main.c has no obvious style problems and is ready for submission.
 ```
 
-Appendix
+### Appendix
 
--   Refer to the [Makefile](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/Makefile) to test the refactored code.
+-   Refer to the [main.c file](https://github.com/jbettini/little-penguin-1/blob/main/Assignment03/main.c).
+-   Use this [Makefile] to test your code, normally is take a long time to insmod your module.
 -   The refactored code can be found [here](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment03/main.c).
