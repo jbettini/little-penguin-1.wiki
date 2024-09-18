@@ -203,4 +203,16 @@ return ret;
 ```
 
 -   simple_read_from_buffer: Reads data from the buffer and manages user space copying.
-Always ensure the mutex is unlocked after the read operation.
+
+#### Writte Function Implementation
+
+-    First, we check if the buffer is full by verifying if the total data to write (user_len + *ppos) exceeds the buffer's size (PAGE_SIZE). If true, the function returns -ENOMEM, signaling there's no more memory available:
+
+```
+if (user_len + *ppos > PAGE_SIZE)
+	return -ENOMEM;
+```
+Example:
+
+    -   User tries to write 6000 bytes, but PAGE_SIZE = 4096. The first 4096 bytes are written.
+    -   On the second write attempt, the function exits as ppos has advanced, and no more space is available.
