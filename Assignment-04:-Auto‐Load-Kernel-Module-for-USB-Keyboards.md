@@ -83,3 +83,4 @@ dmesg | tail -10
 ```
 info usb
 ```
+-   Don't forget to update the path of your module in your udev rule during your evaluation
