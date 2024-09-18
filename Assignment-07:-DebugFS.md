@@ -143,6 +143,26 @@ int len = snprintf(buf, sizeof(buf), "%llu", jiffies);
 return simple_read_from_buffer(user_buf, user_len, ppos, buf, len);
 ```
 
+-    Create the operation file, and export the symbol:
+
+```
+const struct file_operations jiffies_fops = {
+	.owner = THIS_MODULE,
+	.read = jiffies_read,
+	.open = jiffies_open,
+	.release = jiffies_close,
+};
+EXPORT_SYMBOL(jiffies_fops);
+```
+
+-    Update the main to create the jiffies file in the debugs folder:
+
+```
+data->jiffies_file = debugfs_create_file("jiffies", 0444, data->dir, NULL, &jiffies_fops);
+if (!(data->jiffies_file))
+	return fail("Error: debugfs_create_file failed.");
+```
+
 --------------------------------------------------------------------------------------------
 
 ### Foo File
