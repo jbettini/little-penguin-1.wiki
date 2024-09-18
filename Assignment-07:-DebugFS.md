@@ -239,10 +239,10 @@ EXPORT_SYMBOL(foo_fops);
 
 -    Main edit:
 ```
-	data->foo_file = debugfs_create_file("foo", 0644, data->dir, NULL, &foo_fops);
-	if (!(data->foo_file))
-		return fail("Error: debugfs_create_file failed.");
-	pr_info("Module Debugfs Created.\n");
+data->foo_file = debugfs_create_file("foo", 0644, data->dir, NULL, &foo_fops);
+if (!(data->foo_file))
+	return fail("Error: debugfs_create_file failed.");
+pr_info("Module Debugfs Created.\n");
 ```
 
 ###    Appendix
