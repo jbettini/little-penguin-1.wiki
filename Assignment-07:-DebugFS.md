@@ -214,5 +214,5 @@ if (user_len + *ppos > PAGE_SIZE)
 ```
 Example:
 
-.   User tries to write 6000 bytes, but PAGE_SIZE = 4096. The first 4096 bytes are written.
-.   On the second write attempt, the function exits as ppos has advanced, and no more space is available.
+-   User tries to write 6000 bytes, but PAGE_SIZE = 4096. The first 4096 bytes are written.
+-   On the second write attempt, the function exits as ppos has advanced, and no more space is available.
