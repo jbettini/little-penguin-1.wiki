@@ -73,7 +73,7 @@ if (data) {
 
 #### Fail Fun
 
--    This fun is here to Handles error by cleaning up debugfs directory, logging an error message, and returning -ENOMEM :
+-    This fun is here to Handles error by cleaning up debugfs directory, logging an error message, and returning -ENOMEM:
 ```
 static int fail(char *Error)
 {
