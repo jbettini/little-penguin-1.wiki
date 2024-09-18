@@ -43,8 +43,8 @@ extern struct mutex foo_mutex;
 ```
 
 ### Main
-
--    First, in main, within the init function, create the fortytwo folder as a debugfs entry and initialize the mutex:
+#### Init fun
+-    First, in main, within the init function, create the fortytwo folder as a debugfs entry, kmallox our data_struct and initialize the mutex:
 ```
 mutex_init(&foo_mutex);
 data = kmalloc(sizeof(struct module_data), GFP_KERNEL);
@@ -59,8 +59,11 @@ if (!(data->dir)) {
 }
 ```
  
+-    Later, add the creation of each file requested in the subject, once the code for each file is completed.
 
--    Next, add the creation of each file requested in the subject, once the code for each file is completed.
+#### Exit Fun
+
+
 
 ### Id File
 
