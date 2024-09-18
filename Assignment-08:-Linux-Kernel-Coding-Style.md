@@ -75,3 +75,16 @@ ssize_t myfd_write(struct file *fp, const char __user *user, size_t size, loff_t
 module_init(myfd_init);
 module_exit(myfd_cleanup);
 ```
+
+-    The code reverse the string saved in the buffer:
+```
+root@localhost ~/l/Assignment08 (main)# echo -n spa > /dev/reverse
+root@localhost ~/l/Assignment08 (main)# cat /dev/reverse
+
+aps⏎
+```
+#### Appendix
+
+-   Refer to the [main.c file](https://github.com/jbettini/little-penguin-1/blob/main/Assignment03/main.c)
+-   Use this [Makefile] to test your code, normally is take a long time to insmod your module
+-   The refactored code can be found [here](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment03/main.c)
