@@ -10,7 +10,7 @@ In this assignment, you will create a kernel module that sets up a DebugFS direc
 -    [Utils Functions](https://elixir.bootlin.com/linux/v5.17/source/fs/libfs.c#L756): This section of the source code includes utility functions for filesystem operations in the Linux kernel.
 -    [Mutex Functions](https://elixir.bootlin.com/linux/v6.10.5/source/tools/perf/util/mutex.c): This source file contains the implementation of mutex functions used for thread synchronization in the Linux kernel.
 -    [Mutex Tutorial](https://embetronicx.com/tutorials/linux/device-drivers/linux-device-driver-tutorial-mutex-in-linux-kernel/#mutex_lock_interruptible): This tutorial explains how to use mutexes in Linux kernel device drivers, emphasizing the differences between locking mechanisms.
---------------------------------------------------------------------------------------------
+
 ## Step by Step Guide
 
 In this guide, I explain the step-by-step implementation of all the necessary files, covering their functionality, read/write operations, permissions, and memory management to complete the assignment requirements.
@@ -22,7 +22,7 @@ In this guide, I explain the step-by-step implementation of all the necessary fi
 obj-m := debugfs.o
 debugfs-objs := foo.o jiffies.o id.o main.o
 ```
-
+--------------------------------------------------------------------------------------------
 ### Header
 
 -    Create a header file, and add all necessary function declarations from your source files, along with a structure to handle each virtual file and the parent directory :
@@ -41,7 +41,7 @@ extern const struct file_operations jiffies_fops;
 extern const struct file_operations foo_fops;
 extern struct mutex foo_mutex;
 ```
-
+--------------------------------------------------------------------------------------------
 ### Main
 #### Init fun
 -    First, in main, within the init function, create the fortytwo folder as a debugfs entry, kmallox our data_struct and initialize the mutex:
@@ -68,6 +68,9 @@ if (!(data->dir)) {
 debugfs_remove_recursive(data->dir);
 kfree(data);
 ```
+
+--------------------------------------------------------------------------------------------
+
 ### Id File
 
 -    This part is simple—start by copying the contents of your [misc.c](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment05/misc.c) file from Assignment 05 into your id.c file:
@@ -88,6 +91,8 @@ const struct file_operations id_fops = {
 };
 EXPORT_SYMBOL(id_fops);
 ```
+
+--------------------------------------------------------------------------------------------
 
 ### Jiffies File
 
@@ -117,6 +122,8 @@ int len = snprintf(buf, sizeof(buf), "%llu", jiffies);
 
 return simple_read_from_buffer(user_buf, user_len, ppos, buf, len);
 ```
+
+--------------------------------------------------------------------------------------------
 
 ### Foo File
 
