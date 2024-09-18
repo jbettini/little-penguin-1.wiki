@@ -37,7 +37,9 @@ D: c 13:67
 N: input/event3
 (...)
 ```
--    We can use these variables to detect when a USB keyboard is plugged in : 
+
+We can use these variables to detect when a USB keyboard is plugged in : 
+
 ```
 E: SUBSYSTEM=input
 E: ID_BUS=usb
@@ -77,3 +79,7 @@ dmesg | tail -10
 ### Appendix
 
 -   Refer to the [USB Emulation documentation](https://qemu-project.gitlab.io/qemu/system/devices/usb.html) to better understand how USB devices are handled in QEMU.
+-   Inside ypur qemu monitor you can list your usb device with: 
+```
+info usb
+```
