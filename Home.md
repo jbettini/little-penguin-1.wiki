@@ -14,9 +14,9 @@ The primary goal of this wiki is to provide detailed explanations and step-by-st
 -    [Assignment 00: Custom Kernel Compilation](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-00:-Custom-Kernel-Compilation) - How to compile and install a custom Linux kernel.
 -    [Assignment 01: Hello-World-Module](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-01:-Hello-World-Module) - Creating and testing a simple "Hello World" kernel module.
 -    [Assignment 02: Kernel Version Patch](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-02:-Kernel-Version-Patch) - Modifying the kernel version string in the Makefile using a patch.
--    [Assignment-03: Linux Kernel Coding Style](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-03:-Linux-Kernel-Coding-Style) - Refactor, Fix and simplify code according to Linux kernel coding standards.
+-    [Assignment-03: Linux Kernel Coding Style](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-03:-Linux-Kernel-Coding-Style) - Refactor, Fix and simplify code according to Linux kernel CodingStyle.
 -    [Assignment 04: Load Kernel Module with USB Keyboards](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-04:-Auto%E2%80%90Load-Kernel-Module-for-USB-Keyboards) - Load a kernel module when a USB keyboard is connected
 -    [Assignment 05: Misc Device Driver](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-05:-Misc-Device-Driver) - Creating a Misc Character Device Driver for a Linux Kernel Module
 -    [Assignment 06: Linux Next](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-06:-Linux-Next) - Building and Booting the Latest Linux-Next Kernel
 -    [Assignment 07: DebugFS](https://github.com/jbettini/Little-Penguin-1/wiki/Assignment-07:-DebugFS) - Implementing a User/Kernel Interface with DebugFS
--    [Assignment-08: Linux Kernel Coding Style](https://github.com/jbettini/little-penguin-1/wiki/Assignment-08:-Linux-Kernel-Coding-Style) - Refactor, Fix and simplify code according to Linux kernel coding standards.
+-    [Assignment-08: Linux Kernel Coding Style](https://github.com/jbettini/little-penguin-1/wiki/Assignment-08:-Linux-Kernel-Coding-Style) - Refactor, Fix and simplify code according to Linux kernel CodingStyle.
