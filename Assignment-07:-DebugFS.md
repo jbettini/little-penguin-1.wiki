@@ -46,7 +46,7 @@ extern struct mutex foo_mutex;
 
 -    First, in main, within the init function, create the fortytwo folder as a debugfs entry and initialize the mutex:
 ```
-mutex_init(&foo_mutex);
+        mutex_init(&foo_mutex);
 	data = kmalloc(sizeof(struct module_data), GFP_KERNEL);
 	if (!data) {
 		pr_err("Failed to allocate memory for module_data\n");
