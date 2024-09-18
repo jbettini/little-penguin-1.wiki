@@ -54,3 +54,10 @@ Appendix
 
 -   Refer to the [Makefile](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/Makefile) to test the refactored code.
 -   The refactored code can be found [here](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment03/main.c).
+-   Don't forget to use the coding style checker inside your kernel source repository : 
+```
+root@localhost ~/l/Assignment03 (main)# /sources/kernel/linux-v6.11-rc7-jbettini/scripts/checkpatch.pl --no-tree -f main.c
+total: 0 errors, 0 warnings, 42 lines checked
+
+main.c has no obvious style problems and is ready for submission.
+```
