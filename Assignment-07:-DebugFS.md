@@ -65,8 +65,10 @@ if (!(data->dir)) {
 
 -    Here its easy remove recursivly the debugfs directory and free our data_struct :
 ```
-debugfs_remove_recursive(data->dir);
-kfree(data);
+if (data) {
+	debugfs_remove_recursive(data->dir);
+	kfree(data);
+}
 ```
 
 #### Fail Fun
