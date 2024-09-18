@@ -1,6 +1,6 @@
 ## Provided Code
 
-Below is the code that needs to be refactored:
+-    Below is the code that needs to be refactored:
 
 ```
 // Dont have a license, LOL
