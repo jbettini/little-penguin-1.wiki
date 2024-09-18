@@ -10,7 +10,7 @@ In this assignment, you will create a kernel module that sets up a DebugFS direc
 -    [Utils Functions](https://elixir.bootlin.com/linux/v5.17/source/fs/libfs.c#L756): This section of the source code includes utility functions for filesystem operations in the Linux kernel.
 -    [Mutex Functions](https://elixir.bootlin.com/linux/v6.10.5/source/tools/perf/util/mutex.c): This source file contains the implementation of mutex functions used for thread synchronization in the Linux kernel.
 -    [Mutex Tutorial](https://embetronicx.com/tutorials/linux/device-drivers/linux-device-driver-tutorial-mutex-in-linux-kernel/#mutex_lock_interruptible): This tutorial explains how to use mutexes in Linux kernel device drivers, emphasizing the differences between locking mechanisms.
-
+--------------------------------------------------------------------------------------------
 ## Step by Step Guide
 
 In this guide, I explain the step-by-step implementation of all the necessary files, covering their functionality, read/write operations, permissions, and memory management to complete the assignment requirements.
