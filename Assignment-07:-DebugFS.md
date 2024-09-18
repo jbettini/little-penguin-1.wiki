@@ -69,6 +69,18 @@ debugfs_remove_recursive(data->dir);
 kfree(data);
 ```
 
+#### Fail Fun
+
+-    This fun is here to Handles error by cleaning up debugfs directory, logging an error message, and returning -ENOMEM :
+```
+static int fail(char *Error)
+{
+	debugfs_remove_recursive(data->dir);
+	pr_err("%s", Error);
+	return -ENOMEM;
+}
+```
+
 --------------------------------------------------------------------------------------------
 
 ### Id File
@@ -90,6 +102,12 @@ const struct file_operations id_fops = {
 	.release = id_close,
 };
 EXPORT_SYMBOL(id_fops);
+```
+-    Now, we can create the file in the main :
+```
+data->id_file = debugfs_create_file("id", 0666, data->dir, NULL, &id_fops);
+if (!(data->id_file))
+	return fail("Error: debugfs_create_file failed.");
 ```
 
 --------------------------------------------------------------------------------------------
