@@ -49,15 +49,15 @@ module_exit(my_exit);
 
 -    Refactor the code to adhere to the [style guidelines](https://www.kernel.org/doc/html/v4.10/process/coding-style.html), including proper indentation, spacing, use of comments, naming conventions, and overall code structure. Additionally, simplify the code where possible by removing unnecessary lines, optimizing logic, and improving readability to make it more maintainable.
 -    After making the necessary changes, ensure the code compiles and functions as expected. Testing your changes is crucial to confirm that no functionality has been broken during the refactoring process.
-
-Appendix
-
--   Refer to the [Makefile](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/Makefile) to test the refactored code.
--   The refactored code can be found [here](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment03/main.c).
--   Don't forget to use the coding style checker inside your kernel source repository : 
+-   Use the coding style checker inside your kernel source repository to ensure your code respects the Linux norms: 
 ```
 root@localhost ~/l/Assignment03 (main)# /sources/kernel/linux-v6.11-rc7-jbettini/scripts/checkpatch.pl --no-tree -f main.c
 total: 0 errors, 0 warnings, 42 lines checked
 
 main.c has no obvious style problems and is ready for submission.
 ```
+
+Appendix
+
+-   Refer to the [Makefile](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/Makefile) to test the refactored code.
+-   The refactored code can be found [here](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment03/main.c).
