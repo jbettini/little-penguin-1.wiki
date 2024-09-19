@@ -10,3 +10,53 @@
 - [vfsmount](https://elixir.bootlin.com/linux/v6.10.5/source/include/linux/mount.h#L69) - Linux kernel structure used to represent a filesystem mount point within the virtual filesystem (VFS) layer 
 - [dentry](https://elixir.bootlin.com/linux/v6.10.5/source/include/linux/dcache.h#L82) - Linux kernel structure used to cache directory entries and facilitate efficient file path lookups 
 
+## Step by Step Guide
+
+### Init Fun
+
+-    First Declare a proc entry in global:
+```
+static struct proc_dir_entry *proc_entry;
+```
+-    In your init function create your proc entry:
+```
+proc_entry = proc_create_single("mymounts", 0666, NULL, mounts_show);
+```
+proc_create_single is used to create a file in /proc with a simple read function, thus facilitating the exposure of kernel data to the user system
+
+### Show Fun
+
+-    In your show function, get the current mnt_namespace; this is where your rootfs mount point is stored::
+```
+struct mnt_namespace *ns = current->nsproxy->mnt_ns;
+if (!ns) {
+    seq_puts(m, "Error: Unable to access mount namespace\n");
+    return 0;
+}
+```
+
+### Traverse Mounts Fun
+
+-    First you need to understand how my travers functions work: 
+    -    I need three temporary variable, ```struct mount *child```, ```struct path path``` and ```char *buf```
+    -    I use ```list_for_each_entry``` to parcour every curent child and recursively for the child of child
+    -    Inside ```list_for_each_entry``` i get the current child path using ```d_path``` macro.
+    -    I print the child ```mnt_devname```and the path
+
+-    The code : 
+```
+static void traverse_mounts(struct mount *mnt, struct seq_file *m)
+{
+struct mount *child;
+struct path path;
+char *buf = kmalloc(PATH_MAX, GFP_KERNEL);
+
+list_for_each_entry(child, &mnt->mnt_mounts, mnt_child) {
+        path.mnt = &child->mnt;
+        path.dentry = path.mnt->mnt_root;
+        seq_printf(m, "%-15s%s\n", child->mnt_devname, d_path(&path, buf, PATH_MAX));
+        kfree(buf);
+        traverse_mounts(child, m);
+        }
+}
+```
