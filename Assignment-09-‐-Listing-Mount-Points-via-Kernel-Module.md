@@ -38,10 +38,10 @@ if (!ns) {
 ### Traverse Mounts Fun
 
 -    First you need to understand how my travers functions work: 
-    -    I need three temporary variable, ```struct mount *child```, ```struct path path``` and ```char *buf```
-    -    I use ```list_for_each_entry``` to parcour every curent child and recursively for the child of child
-    -    Inside ```list_for_each_entry``` i get the current child path using ```d_path``` macro.
-    -    I print the child ```mnt_devname```and the path
+     -    I need three temporary variable, ```struct mount *child```, ```struct path path``` and ```char *buf```
+     -    I use ```list_for_each_entry``` to parcour every curent child and recursively for the child of child
+     -    Inside ```list_for_each_entry``` i get the current child path using ```d_path``` macro.
+     -    I print the child ```mnt_devname```and the path
 
 -    The code : 
 ```
