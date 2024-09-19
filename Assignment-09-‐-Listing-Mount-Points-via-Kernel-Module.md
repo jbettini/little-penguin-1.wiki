@@ -40,7 +40,8 @@ if (!ns) {
 -    First you need to understand how my travers functions work: 
      -    I need three temporary variable, ```struct mount *child```, ```struct path path``` and ```char *buf```
      -    I use ```list_for_each_entry``` to parcour every curent child and recursively for the child of child
-     -    Inside ```list_for_each_entry``` i get the current child path using ```d_path``` macro.
+     -    ```struct path path```macro take the actual ```vfsmount```, and the ```struct dentry *mnt_root``` inside the ```vfsmount```
+     -    Inside ```list_for_each_entry``` i get the current child path using ```d_path``` macro with ```&path, buf, PATH_MAX```in argument
      -    I print the child ```mnt_devname```and the path
 
 -    The code : 
@@ -60,3 +61,7 @@ list_for_each_entry(child, &mnt->mnt_mounts, mnt_child) {
         }
 }
 ```
+
+### Appendix
+
+-    Read every Documentation link to understand every thing, its important
