@@ -42,9 +42,9 @@ if (!ns) {
 The ```traverse_mounts``` function recursively traverses and prints information about the mount points in a given mount namespace.
 
 #### Temporary Variables:
--     ```struct mount *child```: Represents each child mount in the traversal.
--     ```struct path path```: Used to store the path information for each mount.
--     ```char *buf```: Buffer to hold the string representation of the path.
+-    ```struct mount *child```: Represents each child mount in the traversal.
+-    ```struct path path```: Used to store the path information for each mount.
+-    ```char *buf```: Buffer to hold the string representation of the path.
 
 #### How its work
 -    Use ```list_for_each_entry``` to iterate over each child mount of the current mount point.
