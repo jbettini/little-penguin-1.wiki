@@ -36,13 +36,18 @@ if (!ns) {
 ```
 
 ### Traverse Mounts Fun
+-    Overview: The ```traverse_mounts``` function recursively traverses and prints information about the mount points in a given mount namespace.
 
--    First you need to understand how my travers functions work: 
-     -    I need three temporary variable, ```struct mount *child```, ```struct path path``` and ```char *buf```
-     -    I use ```list_for_each_entry``` to parcour every curent child and recursively for the child of child
-     -    ```struct path path```macro take the actual ```vfsmount```, and the ```struct dentry *mnt_root``` inside the ```vfsmount```
-     -    Inside ```list_for_each_entry``` i get the current child path using ```d_path``` macro with ```&path, buf, PATH_MAX```in argument
-     -    I print the child ```mnt_devname```and the path
+-    Temporary Variables:
+    -    ```struct mount *child```: Represents each child mount in the traversal.
+    -    ```struct path path```: Used to store the path information for each mount.
+    -    ```char *buf```: Buffer to hold the string representation of the path.
+
+-    How its work
+     -    Use ```list_for_each_entry``` to iterate over each child mount of the current mount point.
+     -    For each child, set up the ```path``` structure with the current ```vfsmount``` and its root directory entry
+     -    Obtain the absolute ```path``` of the mount point using the ```d_path``` macro and print it along with the mount device name ```(mnt_devname)```.
+     -    Recursively call traverse_mounts to process child mounts and their descendants
 
 -    The code : 
 ```
