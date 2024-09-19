@@ -48,7 +48,7 @@ Useful Commands :
     -   Specify the Kernel Directory: This is where the kernel build system is located. It is usually specified as /lib/modules/$(shell uname -r)/build.
     -   Define Module Name: This is the name of your kernel module and the corresponding object file.
     -   Define the Kernel Build Rules: Use the kernel build system’s rules to compile your module.
--   Refer to [Makefile](https://github.com/jbettini/Little-Penguin-1/blob/main/Assignment01/makefile) for an example of a Makefile used in this project.
+-   Refer to [Makefile](https://github.com/jbettini/little-penguin-1/blob/main/Assignment01/Makefile) for an example of a Makefile used in this project.
 -   For a deeper understanding of creating Makefiles for external kernel modules, see [Build external kernel modules](https://docs.kernel.org/kbuild/modules.html).
 
 
