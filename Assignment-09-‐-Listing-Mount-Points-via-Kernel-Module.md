@@ -1,3 +1,5 @@
+In this assignment, you will create a Linux kernel module to list the mount points on your system and their associated names. The results will be exposed through a file named /proc/mymounts.
+
 ## Documentation
 
 - [list_for_each_entry](https://archive.kernel.org/oldlinux/htmldocs/kernel-api/API-list-for-each-entry.html) - Linux kernel macro used to iterate over elements in a doubly linked list
@@ -36,7 +38,8 @@ if (!ns) {
 ```
 
 ### Traverse Mounts Fun
-#### Overview: The ```traverse_mounts``` function recursively traverses and prints information about the mount points in a given mount namespace.
+#### Overview
+The ```traverse_mounts``` function recursively traverses and prints information about the mount points in a given mount namespace.
 
 #### Temporary Variables:
     -    ```struct mount *child```: Represents each child mount in the traversal.
