@@ -76,7 +76,7 @@ module_init(myfd_init);
 module_exit(myfd_cleanup);
 ```
 
--    The code reverse the string saved in the buffer:
+-    Test the code, build it, and insert the module with **insmod**. It should reverse the string saved in the buffer :
 ```
 root@localhost ~/l/Assignment08 (main)# echo -n spa > /dev/reverse
 root@localhost ~/l/Assignment08 (main)# cat /dev/reverse
